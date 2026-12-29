@@ -1,0 +1,546 @@
+
+> documente-multi-tenant-api@1.0.0 coverage
+> node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-lines=70 --test-coverage-branches=60 tests/*.test.js
+
+TAP version 13
+# Subtest: autentificare, sesiune si deconectare
+    # Subtest: login reusit intoarce utilizatorul si organizatia, fara hash de parola
+    ok 1 - login reusit intoarce utilizatorul si organizatia, fara hash de parola
+      ---
+      duration_ms: 59.350234
+      type: 'test'
+      ...
+    # Subtest: emailul si organizatia nu sunt sensibile la litere mari/mici
+    ok 2 - emailul si organizatia nu sunt sensibile la litere mari/mici
+      ---
+      duration_ms: 16.106363
+      type: 'test'
+      ...
+    # Subtest: parola gresita, email inexistent si organizatie inexistenta primesc acelasi raspuns
+    ok 3 - parola gresita, email inexistent si organizatie inexistenta primesc acelasi raspuns
+      ---
+      duration_ms: 45.88294
+      type: 'test'
+      ...
+    # Subtest: acelasi email intr-o alta organizatie nu da acces (utilizatorii sunt per organizatie)
+    ok 4 - acelasi email intr-o alta organizatie nu da acces (utilizatorii sunt per organizatie)
+      ---
+      duration_ms: 6.059143
+      type: 'test'
+      ...
+    # Subtest: campuri lipsa sau de tip gresit -> 400
+    ok 5 - campuri lipsa sau de tip gresit -> 400
+      ---
+      duration_ms: 12.59628
+      type: 'test'
+      ...
+    # Subtest: /me cere autentificare; dupa logout cookie-ul este sters
+    ok 6 - /me cere autentificare; dupa logout cookie-ul este sters
+      ---
+      duration_ms: 18.63464
+      type: 'test'
+      ...
+    # Subtest: schimbarea parolei cere parola curenta si respecta lungimea minima
+    ok 7 - schimbarea parolei cere parola curenta si respecta lungimea minima
+      ---
+      duration_ms: 41.101531
+      type: 'test'
+      ...
+    # Subtest: parolele sunt stocate ca hash bcrypt, niciodata in clar
+    ok 8 - parolele sunt stocate ca hash bcrypt, niciodata in clar
+      ---
+      duration_ms: 1.33498
+      type: 'test'
+      ...
+    1..8
+ok 1 - autentificare, sesiune si deconectare
+  ---
+  duration_ms: 406.080304
+  type: 'test'
+  ...
+# Subtest: rutele protejate refuza cererile fara sesiune
+ok 2 - rutele protejate refuza cererile fara sesiune
+  ---
+  duration_ms: 114.199835
+  type: 'test'
+  ...
+# Subtest: creare document, versiuni, descarcare si validare
+    # Subtest: creeaza document cu prima versiune scanata si curata
+    ok 1 - creeaza document cu prima versiune scanata si curata
+      ---
+      duration_ms: 47.799585
+      type: 'test'
+      ...
+    # Subtest: intrari invalide -> 400 si nimic nu este salvat
+    ok 2 - intrari invalide -> 400 si nimic nu este salvat
+      ---
+      duration_ms: 72.085165
+      type: 'test'
+      ...
+    # Subtest: versiuni noi si descarcare cu headere sigure
+    ok 3 - versiuni noi si descarcare cu headere sigure
+      ---
+      duration_ms: 43.550519
+      type: 'test'
+      ...
+    # Subtest: metadate: editare, mutare in folder, stergere in cascada
+    ok 4 - metadate: editare, mutare in folder, stergere in cascada
+      ---
+      duration_ms: 49.236807
+      type: 'test'
+      ...
+    1..4
+ok 3 - creare document, versiuni, descarcare si validare
+  ---
+  duration_ms: 465.414945
+  type: 'test'
+  ...
+# Subtest: listare: paginare, sortare, filtre si cautare
+    # Subtest: paginarea este corecta si stabila
+    ok 1 - paginarea este corecta si stabila
+      ---
+      duration_ms: 46.399342
+      type: 'test'
+      ...
+    # Subtest: un membru vede mai putine documente decat adminul (acces pe document)
+    ok 2 - un membru vede mai putine documente decat adminul (acces pe document)
+      ---
+      duration_ms: 26.930387
+      type: 'test'
+      ...
+    # Subtest: filtre: status, eticheta, proprietar, folder
+    ok 3 - filtre: status, eticheta, proprietar, folder
+      ---
+      duration_ms: 33.076092
+      type: 'test'
+      ...
+    # Subtest: cautarea gaseste dupa titlu si dupa continutul versiunii curente, nu dupa cel vechi
+    ok 4 - cautarea gaseste dupa titlu si dupa continutul versiunii curente, nu dupa cel vechi
+      ---
+      duration_ms: 49.923457
+      type: 'test'
+      ...
+    # Subtest: % si _ sunt cautate ca text, nu ca joker
+    ok 5 - % si _ sunt cautate ca text, nu ca joker
+      ---
+      duration_ms: 14.854957
+      type: 'test'
+      ...
+    # Subtest: parametri invalizi -> 400
+    ok 6 - parametri invalizi -> 400
+      ---
+      duration_ms: 43.495818
+      type: 'test'
+      ...
+    1..6
+ok 4 - listare: paginare, sortare, filtre si cautare
+  ---
+  duration_ms: 371.388042
+  type: 'test'
+  ...
+# Subtest: export CSV: neutralizeaza formulele si respecta accesul
+ok 5 - export CSV: neutralizeaza formulele si respecta accesul
+  ---
+  duration_ms: 135.756128
+  type: 'test'
+  ...
+# Subtest: foldere: ierarhie, nume unice, cicluri si stergere
+ok 6 - foldere: ierarhie, nume unice, cicluri si stergere
+  ---
+  duration_ms: 188.290582
+  type: 'test'
+  ...
+# Subtest: organizatia poate fi redenumita doar de admin
+ok 7 - organizatia poate fi redenumita doar de admin
+  ---
+  duration_ms: 103.786004
+  type: 'test'
+  ...
+# Subtest: rolul obisnuit nu poate exercita operatiile rolului privilegiat
+ok 8 - rolul obisnuit nu poate exercita operatiile rolului privilegiat
+  ---
+  duration_ms: 362.073293
+  type: 'test'
+  ...
+# Subtest: documentele private sunt vizibile doar proprietarului, celor cu care sunt partajate si adminilor
+ok 9 - documentele private sunt vizibile doar proprietarului, celor cu care sunt partajate si adminilor
+  ---
+  duration_ms: 282.537294
+  type: 'test'
+  ...
+# Subtest: documentele vizibile in organizatie pot fi citite de toti, dar modificate doar de proprietar/admin
+ok 10 - documentele vizibile in organizatie pot fi citite de toti, dar modificate doar de proprietar/admin
+  ---
+  duration_ms: 200.854274
+  type: 'test'
+  ...
+# Subtest: partajarile sunt validate: duplicate, proprietar, permisiune necunoscuta
+ok 11 - partajarile sunt validate: duplicate, proprietar, permisiune necunoscuta
+  ---
+  duration_ms: 170.46109
+  type: 'test'
+  ...
+# Subtest: organizatia pastreaza cel putin un administrator
+ok 12 - organizatia pastreaza cel putin un administrator
+  ---
+  duration_ms: 161.832747
+  type: 'test'
+  ...
+# Subtest: un membru care detine documente nu poate fi sters
+ok 13 - un membru care detine documente nu poate fi sters
+  ---
+  duration_ms: 124.09685
+  type: 'test'
+  ...
+# Subtest: workflow: traseul complet draft -> in_review -> approved -> archived -> draft
+ok 14 - workflow: traseul complet draft -> in_review -> approved -> archived -> draft
+  ---
+  duration_ms: 177.609419
+  type: 'test'
+  ...
+# Subtest: workflow: tranzitii invalide, neautorizate si cereri repetate
+ok 15 - workflow: tranzitii invalide, neautorizate si cereri repetate
+  ---
+  duration_ms: 196.820521
+  type: 'test'
+  ...
+# Subtest: workflow: precondiții — nu se aproba o versiune nescanata/infectata si se blocheaza modificarile in afara starii draft
+ok 16 - workflow: precondiții — nu se aproba o versiune nescanata/infectata si se blocheaza modificarile in afara starii draft
+  ---
+  duration_ms: 184.400489
+  type: 'test'
+  ...
+# Subtest: workflow: aprobari simultane — exact una reuseste, restul primesc 409
+ok 17 - workflow: aprobari simultane — exact una reuseste, restul primesc 409
+  ---
+  duration_ms: 196.540512
+  type: 'test'
+  ...
+# Subtest: versiuni simultane: toate reusesc, cu numere unice si consecutive, fara pierderi
+ok 18 - versiuni simultane: toate reusesc, cu numere unice si consecutive, fara pierderi
+  ---
+  duration_ms: 254.288563
+  type: 'test'
+  ...
+# Subtest: scrieri simultane: 40 de documente create in paralel reusesc toate, rapid
+ok 19 - scrieri simultane: 40 de documente create in paralel reusesc toate, rapid
+  ---
+  duration_ms: 565.03446
+  type: 'test'
+  ...
+# Subtest: scrieri simultane din organizatii diferite nu se pierd si nu se amesteca
+ok 20 - scrieri simultane din organizatii diferite nu se pierd si nu se amesteca
+  ---
+  duration_ms: 435.864978
+  type: 'test'
+  ...
+# Subtest: scanner: reincearca doar erorile temporare, cu backoff exponential si limita
+ok 21 - scanner: reincearca doar erorile temporare, cu backoff exponential si limita
+  ---
+  duration_ms: 141.822015
+  type: 'test'
+  ...
+# Subtest: scanner: eroarea permanenta nu este reincercata
+ok 22 - scanner: eroarea permanenta nu este reincercata
+  ---
+  duration_ms: 0.497984
+  type: 'test'
+  ...
+# Subtest: scanner: timeout abandoneaza cererea (semnal abort) si se reincearca
+ok 23 - scanner: timeout abandoneaza cererea (semnal abort) si se reincearca
+  ---
+  duration_ms: 32.476916
+  type: 'test'
+  ...
+# Subtest: scanner: simulatorul recunoaste scenariile deterministe
+ok 24 - scanner: simulatorul recunoaste scenariile deterministe
+  ---
+  duration_ms: 74.685911
+  type: 'test'
+  ...
+# Subtest: integrare: starea scanarii controleaza descarcarea, iar adminul poate reincerca
+ok 25 - integrare: starea scanarii controleaza descarcarea, iar adminul poate reincerca
+  ---
+  duration_ms: 399.9819
+  type: 'test'
+  ...
+# Subtest: SEC: headere de securitate si absenta informatiilor despre tehnologie
+ok 26 - SEC: headere de securitate si absenta informatiilor despre tehnologie
+  ---
+  duration_ms: 250.407284
+  type: 'test'
+  ...
+# Subtest: SEC: cookie-ul de sesiune este HttpOnly, SameSite=Strict si expira
+ok 27 - SEC: cookie-ul de sesiune este HttpOnly, SameSite=Strict si expira
+  ---
+  duration_ms: 175.216769
+  type: 'test'
+  ...
+# Subtest: SEC: cookie Secure si HSTS in modul productie
+ok 28 - SEC: cookie Secure si HSTS in modul productie
+  ---
+  duration_ms: 61.062982
+  type: 'test'
+  ...
+# Subtest: SEC: hash-urile de parola nu apar in niciun raspuns
+ok 29 - SEC: hash-urile de parola nu apar in niciun raspuns
+  ---
+  duration_ms: 178.728384
+  type: 'test'
+  ...
+# Error
+#     at Database.<anonymous> (/home/claude/tema5/backend/node_modules/sequelize/lib/dialects/sqlite/query.js:185:27)
+#     at /home/claude/tema5/backend/node_modules/sequelize/lib/dialects/sqlite/query.js:183:50
+#     at new Promise (<anonymous>)
+#     at Query.run (/home/claude/tema5/backend/node_modules/sequelize/lib/dialects/sqlite/query.js:183:12)
+#     at /home/claude/tema5/backend/node_modules/sequelize/lib/sequelize.js:315:28
+#     at async SQLiteQueryInterface.select (/home/claude/tema5/backend/node_modules/sequelize/lib/dialects/abstract/query-interface.js:407:12)
+#     at async DocumentShare.findAll (/home/claude/tema5/backend/node_modules/sequelize/lib/model.js:1140:21)
+#     at async visibleDocumentFilter (/home/claude/tema5/backend/src/repo/access.js:17:18)
+#     at async buildListQuery (/home/claude/tema5/backend/src/routers/documents.js:113:20)
+#     at async /home/claude/tema5/backend/src/routers/documents.js:157:37 {
+#   name: 'SequelizeDatabaseError',
+#   parent: [Error: SQLITE_ERROR: no such table: DocumentShare] {
+#     errno: 1,
+#     code: 'SQLITE_ERROR',
+#     sql: 'SELECT `documentId` FROM `DocumentShare` AS `DocumentShare` WHERE (`DocumentShare`.`userId` = 2 AND `DocumentShare`.`organizationId` = 1);'
+#   },
+#   original: [Error: SQLITE_ERROR: no such table: DocumentShare] {
+#     errno: 1,
+#     code: 'SQLITE_ERROR',
+#     sql: 'SELECT `documentId` FROM `DocumentShare` AS `DocumentShare` WHERE (`DocumentShare`.`userId` = 2 AND `DocumentShare`.`organizationId` = 1);'
+#   },
+#   sql: 'SELECT `documentId` FROM `DocumentShare` AS `DocumentShare` WHERE (`DocumentShare`.`userId` = 2 AND `DocumentShare`.`organizationId` = 1);',
+#   parameters: {}
+# }
+# Subtest: SEC: erorile nu dezvaluie stack trace, SQL sau cai din sistem
+ok 30 - SEC: erorile nu dezvaluie stack trace, SQL sau cai din sistem
+  ---
+  duration_ms: 175.353345
+  type: 'test'
+  ...
+# Subtest: SEC: injectie SQL in parametri nu are efect
+ok 31 - SEC: injectie SQL in parametri nu are efect
+  ---
+  duration_ms: 278.921712
+  type: 'test'
+  ...
+# Subtest: SEC: identificatori invalizi sunt respinsi cu 400
+ok 32 - SEC: identificatori invalizi sunt respinsi cu 400
+  ---
+  duration_ms: 224.793996
+  type: 'test'
+  ...
+# Subtest: SEC: tokenuri falsificate, expirate sau cu algoritm "none" sunt respinse
+ok 33 - SEC: tokenuri falsificate, expirate sau cu algoritm "none" sunt respinse
+  ---
+  duration_ms: 133.907981
+  type: 'test'
+  ...
+# Subtest: SEC: autorizare pe obiect (IDOR) intre utilizatori ai aceleiasi organizatii
+ok 34 - SEC: autorizare pe obiect (IDOR) intre utilizatori ai aceleiasi organizatii
+  ---
+  duration_ms: 178.691428
+  type: 'test'
+  ...
+# Subtest: SEC: mass assignment — campurile protejate sunt ignorate la creare si actualizare
+ok 35 - SEC: mass assignment — campurile protejate sunt ignorate la creare si actualizare
+  ---
+  duration_ms: 128.098518
+  type: 'test'
+  ...
+# Subtest: SEC: protectie la forta bruta pe login si CSRF de baza
+ok 36 - SEC: protectie la forta bruta pe login si CSRF de baza
+  ---
+  duration_ms: 234.227771
+  type: 'test'
+  ...
+# Subtest: SEC: nu exista endpoint de sincronizare/administrare a bazei expus
+ok 37 - SEC: nu exista endpoint de sincronizare/administrare a bazei expus
+  ---
+  duration_ms: 102.468927
+  type: 'test'
+  ...
+# Subtest: SEC: numele fisierelor nu pot injecta headere sau cai la descarcare
+ok 38 - SEC: numele fisierelor nu pot injecta headere sau cai la descarcare
+  ---
+  duration_ms: 152.582578
+  type: 'test'
+  ...
+# Subtest: SEC: serverul de productie serveste SPA-ul fara a ascunde API-ul sau fisierele lipsa
+ok 39 - SEC: serverul de productie serveste SPA-ul fara a ascunde API-ul sau fisierele lipsa
+  ---
+  duration_ms: 108.864819
+  type: 'test'
+  ...
+# Subtest: SYNC: ruta nu exista cand allowSync este dezactivat (implicit / productie)
+ok 40 - SYNC: ruta nu exista cand allowSync este dezactivat (implicit / productie)
+  ---
+  duration_ms: 197.84854
+  type: 'test'
+  ...
+# Subtest: SYNC: creeaza tabelele pe o baza goala si apoi permite login dupa seed
+ok 41 - SYNC: creeaza tabelele pe o baza goala si apoi permite login dupa seed
+  ---
+  duration_ms: 173.566014
+  type: 'test'
+  ...
+# Subtest: SYNC: force=true recreeaza baza si sterge datele existente
+ok 42 - SYNC: force=true recreeaza baza si sterge datele existente
+  ---
+  duration_ms: 143.384695
+  type: 'test'
+  ...
+# Subtest: SYNC: parametri invalizi sunt respinsi cu 400
+ok 43 - SYNC: parametri invalizi sunt respinsi cu 400
+  ---
+  duration_ms: 100.499652
+  type: 'test'
+  ...
+# Subtest: SYNC: dupa force=true cheile externe raman active (RESTRICT functioneaza)
+ok 44 - SYNC: dupa force=true cheile externe raman active (RESTRICT functioneaza)
+  ---
+  duration_ms: 141.715434
+  type: 'test'
+  ...
+# Subtest: TEN: parcurgerea tuturor id-urilor de document dezvaluie doar documentele propriei organizatii
+ok 45 - TEN: parcurgerea tuturor id-urilor de document dezvaluie doar documentele propriei organizatii
+  ---
+  duration_ms: 1032.081485
+  type: 'test'
+  ...
+# Subtest: TEN: un membru nu poate citi, modifica sau sterge documente din alte organizatii (toate endpointurile)
+ok 46 - TEN: un membru nu poate citi, modifica sau sterge documente din alte organizatii (toate endpointurile)
+  ---
+  duration_ms: 1256.76358
+  type: 'test'
+  ...
+# Subtest: TEN: listele si cautarea nu contin niciodata documente din alte organizatii
+ok 47 - TEN: listele si cautarea nu contin niciodata documente din alte organizatii
+  ---
+  duration_ms: 301.604041
+  type: 'test'
+  ...
+# Subtest: TEN: exporturile contin doar randuri din organizatia utilizatorului
+ok 48 - TEN: exporturile contin doar randuri din organizatia utilizatorului
+  ---
+  duration_ms: 188.8834
+  type: 'test'
+  ...
+# Subtest: TEN: foldere, membri si partajari din alte organizatii raspund 404
+ok 49 - TEN: foldere, membri si partajari din alte organizatii raspund 404
+  ---
+  duration_ms: 162.670034
+  type: 'test'
+  ...
+# Subtest: TEN: organizationId, id si ownerId trimise de client in corp sunt ignorate (mass assignment)
+ok 50 - TEN: organizationId, id si ownerId trimise de client in corp sunt ignorate (mass assignment)
+  ---
+  duration_ms: 174.956203
+  type: 'test'
+  ...
+# Subtest: TEN: emailul poate exista in doua organizatii fara a se dezvalui intre ele
+ok 51 - TEN: emailul poate exista in doua organizatii fara a se dezvalui intre ele
+  ---
+  duration_ms: 130.120652
+  type: 'test'
+  ...
+# Subtest: TEN: baza de date refuza legaturi intre organizatii chiar daca aplicatia ar uita filtrul
+ok 52 - TEN: baza de date refuza legaturi intre organizatii chiar daca aplicatia ar uita filtrul
+  ---
+  duration_ms: 115.495573
+  type: 'test'
+  ...
+# Subtest: TEN: o sesiune nu poate fi refolosita dupa stergerea contului, iar schimbarea de rol are efect imediat
+ok 53 - TEN: o sesiune nu poate fi refolosita dupa stergerea contului, iar schimbarea de rol are efect imediat
+  ---
+  duration_ms: 143.429993
+  type: 'test'
+  ...
+# Subtest: workflow: fiecare stare are tranzitii definite si doar catre stari cunoscute
+ok 54 - workflow: fiecare stare are tranzitii definite si doar catre stari cunoscute
+  ---
+  duration_ms: 1.379112
+  type: 'test'
+  ...
+# Subtest: validare: id-uri, text, enum, paginare, sortare
+ok 55 - validare: id-uri, text, enum, paginare, sortare
+  ---
+  duration_ms: 1.021434
+  type: 'test'
+  ...
+# Subtest: tenantScope: filtrul de organizatie este mereu adaugat si nu poate fi suprascris
+ok 56 - tenantScope: filtrul de organizatie este mereu adaugat si nu poate fi suprascris
+  ---
+  duration_ms: 0.621078
+  type: 'test'
+  ...
+# Subtest: tenantScope: forTenant expune doar modele cu scoping
+ok 57 - tenantScope: forTenant expune doar modele cu scoping
+  ---
+  duration_ms: 197.105659
+  type: 'test'
+  ...
+# Subtest: auth: secret prea scurt este refuzat, tokenii manipulati nu sunt acceptati
+ok 58 - auth: secret prea scurt este refuzat, tokenii manipulati nu sunt acceptati
+  ---
+  duration_ms: 6.351241
+  type: 'test'
+  ...
+# Subtest: writeQueue: scrierile ruleaza pe rand, citirile trec direct, clientii plecati sunt sariti
+ok 59 - writeQueue: scrierile ruleaza pe rand, citirile trec direct, clientii plecati sunt sariti
+  ---
+  duration_ms: 1.329402
+  type: 'test'
+  ...
+1..59
+# tests 77
+# suites 0
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14510.462994
+# start of coverage report
+# -------------------------------------------------------------------------------------------
+# file                 | line % | branch % | funcs % | uncovered lines
+# -------------------------------------------------------------------------------------------
+# src                  |        |          |         | 
+#  app.js              |  89.47 |    83.33 |   87.50 | 58-59 103-107 111-113 115-116 118-119
+#  entities            |        |          |         | 
+#   Document.js        | 100.00 |   100.00 |  100.00 | 
+#   DocumentShare.js   | 100.00 |   100.00 |  100.00 | 
+#   DocumentVersion.js | 100.00 |   100.00 |  100.00 | 
+#   Folder.js          | 100.00 |   100.00 |  100.00 | 
+#   index.js           | 100.00 |   100.00 |  100.00 | 
+#   Organization.js    | 100.00 |   100.00 |  100.00 | 
+#   tenantGuards.js    | 100.00 |   100.00 |  100.00 | 
+#   User.js            | 100.00 |   100.00 |  100.00 | 
+#  repo                |        |          |         | 
+#   access.js          | 100.00 |   100.00 |  100.00 | 
+#   asyncHandler.js    | 100.00 |   100.00 |  100.00 | 
+#   auth.js            | 100.00 |   100.00 |  100.00 | 
+#   database.js        | 100.00 |    50.00 |  100.00 | 
+#   httpErrors.js      | 100.00 |   100.00 |  100.00 | 
+#   middleware.js      | 100.00 |   100.00 |  100.00 | 
+#   serializers.js     | 100.00 |    66.67 |  100.00 | 
+#   tenantScope.js     | 100.00 |    95.45 |  100.00 | 
+#   validation.js      | 100.00 |   100.00 |  100.00 | 
+#   workflow.js        | 100.00 |    90.91 |  100.00 | 
+#   writeQueue.js      | 100.00 |   100.00 |  100.00 | 
+#  routers             |        |          |         | 
+#   auth.js            | 100.00 |   100.00 |  100.00 | 
+#   documents.js       |  98.46 |    94.78 |  100.00 | 276-277 299-300 342-343
+#   exports.js         |  98.51 |    95.24 |  100.00 | 56
+#   folders.js         | 100.00 |    94.29 |  100.00 | 
+#   members.js         |  95.24 |    83.33 |  100.00 | 57-58 77-78
+#   organization.js    | 100.00 |   100.00 |  100.00 | 
+#   sync.js            |  96.36 |    91.30 |  100.00 | 27-28
+#  seed.js             | 100.00 |    93.94 |  100.00 | 
+#  services            |        |          |         | 
+#   scanner.js         | 100.00 |   100.00 |  100.00 | 
+# -------------------------------------------------------------------------------------------
+# all files            |  98.61 |    94.61 |   99.38 | 
+# -------------------------------------------------------------------------------------------
+# end of coverage report
